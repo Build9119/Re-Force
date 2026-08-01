@@ -1,0 +1,49 @@
+from fastapi import FastAPI, HTTPException, BackgroundTasks
+from typing import List
+from models import ExpenseClaim, ReceiptOCRResponse, DailyDigestSummary
+
+app = FastAPI(title="W+K Financial Analyst Terminal API")
+
+# Mock Database
+claims_db = {}
+
+@app.post("/api/ingest/sheet", status_code=201)
+async def ingest_from_sheet(claim: ExpenseClaim):
+    """
+    Webhook endpoint to ingest data from Google Sheets sync.
+    Determines initial Kanban column based on approval_status.
+    """
+    claims_db[claim.report_id] = claim
+    return {"message": "Claim ingested successfully", "report_id": claim.report_id, "kanban_column": claim.approval_status}
+
+@app.post("/api/ai/process-receipt", response_model=ReceiptOCRResponse)
+async def process_receipt(image_url: str):
+    """
+    Simulates Tesseract OCR and anomaly detection logic.
+    Checks for policy breaches like $500 category limits.
+    """
+    # Mock OCR Logic
+    return {
+        "merchant": "Global Travel Corp",
+        "date": "2023-10-24T14:30:00",
+        "tax_amount": 42.50,
+        "total_amount": 542.50,
+        "confidence_score": 0.98
+    }
+
+@app.get("/api/cron/daily-digest", response_model=DailyDigestSummary)
+async def get_daily_digest():
+    """
+    Aggregates last 24h of activity for the productivity email.
+    Typically scheduled via Celery.
+    """
+    return {
+        "date": "2023-10-25T00:00:00",
+        "total_claims_cleared": 145,
+        "sla_breaches": 3,
+        "total_reimbursed": 1250000.00
+    }
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

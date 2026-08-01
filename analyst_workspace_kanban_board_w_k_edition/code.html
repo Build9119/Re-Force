@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analyst Workspace - Kanban Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800;900&amp;family=Space+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#313030",
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "secondary-container": "#db3400",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-primary-container": "#848484",
+                        "on-secondary-fixed-variant": "#891d00",
+                        "tertiary": "#000000",
+                        "surface-tint": "#5e5e5e",
+                        "background": "#fcf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-fixed": "#ffdad2",
+                        "on-surface": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-dim": "#dcd9d9",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#3c0700",
+                        "tertiary-container": "#1a1c1c",
+                        "surface-container": "#f0eded",
+                        "on-surface-variant": "#4c4546",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#1b1b1b",
+                        "outline": "#7e7576",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary-container": "#fffbff",
+                        "surface": "#fcf9f8",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-container-high": "#eae7e7",
+                        "inverse-primary": "#c6c6c6",
+                        "on-tertiary-container": "#838484",
+                        "secondary-fixed-dim": "#ffb4a2",
+                        "secondary": "#af2800",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#1b1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "80px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "margin-page": "48px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "mono-label": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "mono-data": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "mono-label": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "headline-lg": ["48px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-xl": ["80px", { "lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "900" }],
+                        "mono-data": ["12px", { "lineHeight": "14px", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-primary min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-white text-black font-black uppercase tracking-tighter text-xl docked full-width top-0 border-b-4 border-black flex justify-between items-center px-8 py-6 w-full z-50 sticky top-0">
+<div class="flex items-center gap-8">
+<span class="text-3xl font-black tracking-tightest text-black uppercase">W+K ANALYST</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-black underline decoration-4 underline-offset-8 hover:bg-black hover:text-white transition-all py-1 px-2" href="#">OVERVIEW</a>
+<a class="text-zinc-500 hover:bg-black hover:text-white transition-all py-1 px-2" href="#">MARKETS</a>
+<a class="text-zinc-500 hover:bg-black hover:text-white transition-all py-1 px-2" href="#">EQUITY</a>
+<a class="text-zinc-500 hover:bg-black hover:text-white transition-all py-1 px-2" href="#">PORTFOLIO</a>
+<a class="text-zinc-500 hover:bg-black hover:text-white transition-all py-1 px-2" href="#">REPORTS</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="border-b-2 border-black flex items-center">
+<span class="material-symbols-outlined mr-2">search</span>
+<input class="border-none focus:ring-0 text-sm font-mono-label font-mono-label bg-transparent p-0 pb-1 w-48" placeholder="SEARCH..." type="text"/>
+</div>
+<button class="border-2 border-black font-mono-label text-mono-label px-4 py-2 hover:bg-black hover:text-white transition-all">LOGOUT</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden xl:flex h-screen w-72 border-r-4 border-black rounded-none bg-white flex-col pt-8 flex-shrink-0 z-40 sticky top-[88px] overflow-y-auto no-scrollbar pb-[88px]">
+<div class="px-8 mb-8">
+<div class="font-black text-lg text-black mb-1">TERMINAL_V1</div>
+<div class="font-mono-label text-mono-label text-zinc-500">WIEDEN+KENNEDY</div>
+</div>
+<nav class="flex flex-col font-mono text-sm font-bold tracking-widest uppercase">
+<a class="bg-black text-white p-4 flex items-center gap-4 border-b-2 border-black" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+                    OVERVIEW
+                </a>
+<a class="p-4 border-b-2 border-black flex items-center gap-4 text-black hover:bg-zinc-200" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+                    MARKETS
+                </a>
+<a class="p-4 border-b-2 border-black flex items-center gap-4 text-black hover:bg-zinc-200" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+                    EQUITY
+                </a>
+<a class="p-4 border-b-2 border-black flex items-center gap-4 text-black hover:bg-zinc-200" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+                    PORTFOLIO
+                </a>
+<a class="p-4 border-b-2 border-black flex items-center gap-4 text-black hover:bg-zinc-200" href="#">
+<span class="material-symbols-outlined">description</span>
+                    REPORTS
+                </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col overflow-hidden bg-background">
+<!-- KPI Ribbon -->
+<section class="border-b-4 border-black bg-white flex flex-col md:flex-row flex-shrink-0">
+<div class="flex-1 p-6 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-center">
+<span class="font-mono-label text-mono-label text-zinc-500 mb-2">TOTAL REIMBURSED (YTD)</span>
+<span class="font-headline-lg text-headline-lg">$14.2M</span>
+</div>
+<div class="flex-1 p-6 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-center bg-black text-white">
+<span class="font-mono-label text-mono-label text-zinc-400 mb-2">PENDING REVIEW</span>
+<span class="font-headline-lg text-headline-lg">842</span>
+</div>
+<div class="flex-1 p-6 flex flex-col justify-center bg-secondary text-white border-b-4 md:border-b-0 border-black">
+<span class="font-mono-label text-mono-label text-red-200 mb-2">CRITICAL FLAGGED</span>
+<span class="font-headline-lg text-headline-lg">17</span>
+</div>
+</section>
+<!-- Kanban Board -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden p-8 flex gap-8 no-scrollbar bg-surface-container-lowest">
+<!-- Column 1: Unassigned -->
+<div class="flex flex-col w-80 flex-shrink-0 border-r-2 border-black pr-8">
+<div class="flex items-center justify-between mb-6 pb-2 border-b-4 border-black">
+<h2 class="font-headline-md text-headline-md uppercase tracking-tighter">UNASSIGNED</h2>
+<span class="font-mono-data text-mono-data bg-black text-white px-2 py-1">24</span>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto no-scrollbar pb-8 flex-1">
+<!-- Card -->
+<div class="border-2 border-black bg-white flex flex-col hover:translate-x-[2px] hover:translate-y-[2px] transition-transform cursor-pointer">
+<div class="bg-black text-white p-2 flex justify-between items-center border-b-2 border-black">
+<span class="font-mono-data text-mono-data">ID: TR-9921</span>
+<span class="font-mono-data text-mono-data bg-white text-black px-1">NEW</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="font-body-md text-body-md font-bold">Q3 Marketing Offsite Expenses</div>
+<div class="font-mono-data text-mono-data text-zinc-600">SUB: J. DOE (NY_OFFICE)</div>
+<div class="flex justify-between items-end mt-2 pt-2 border-t border-zinc-200">
+<span class="font-headline-md text-headline-md">$4,250.00</span>
+<span class="font-mono-data text-mono-data text-zinc-500">2h ago</span>
+</div>
+</div>
+</div>
+<!-- Card -->
+<div class="border-2 border-black bg-white flex flex-col hover:translate-x-[2px] hover:translate-y-[2px] transition-transform cursor-pointer">
+<div class="bg-black text-white p-2 flex justify-between items-center border-b-2 border-black">
+<span class="font-mono-data text-mono-data">ID: TR-9918</span>
+<span class="font-mono-data text-mono-data bg-white text-black px-1">NEW</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="font-body-md text-body-md font-bold">Client Dinner - Nike Acct</div>
+<div class="font-mono-data text-mono-data text-zinc-600">SUB: M. SMITH (LA_OFFICE)</div>
+<div class="flex justify-between items-end mt-2 pt-2 border-t border-zinc-200">
+<span class="font-headline-md text-headline-md">$850.25</span>
+<span class="font-mono-data text-mono-data text-zinc-500">4h ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2: AI Reviewing -->
+<div class="flex flex-col w-80 flex-shrink-0 border-r-2 border-black pr-8">
+<div class="flex items-center justify-between mb-6 pb-2 border-b-4 border-black">
+<h2 class="font-headline-md text-headline-md uppercase tracking-tighter">AI REVIEWING</h2>
+<span class="font-mono-data text-mono-data bg-black text-white px-2 py-1 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">sync</span> 12</span>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto no-scrollbar pb-8 flex-1 opacity-70">
+<!-- Card (Processing state) -->
+<div class="border-2 border-black border-dashed bg-surface-container-low flex flex-col">
+<div class="p-2 flex justify-between items-center border-b-2 border-black border-dashed">
+<span class="font-mono-data text-mono-data text-zinc-500">ID: TR-9905</span>
+<span class="material-symbols-outlined animate-spin text-zinc-500">autorenew</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="font-body-md text-body-md font-bold text-zinc-600">Software Subscriptions Y24</div>
+<div class="w-full bg-zinc-200 h-2 mt-4">
+<div class="bg-black h-2 w-3/4"></div>
+</div>
+<div class="font-mono-data text-mono-data text-zinc-500 text-right">75% COMPLETE</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 3: Needs Analyst Action -->
+<div class="flex flex-col w-80 flex-shrink-0 border-r-2 border-black pr-8">
+<div class="flex items-center justify-between mb-6 pb-2 border-b-4 border-black">
+<h2 class="font-headline-md text-headline-md uppercase tracking-tighter text-secondary">NEEDS ACTION</h2>
+<span class="font-mono-data text-mono-data bg-secondary text-white px-2 py-1">8</span>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto no-scrollbar pb-8 flex-1">
+<!-- Card -->
+<div class="border-4 border-secondary bg-white flex flex-col hover:-translate-y-1 transition-transform cursor-pointer shadow-[4px_4px_0px_0px_rgba(175,40,0,1)]">
+<div class="bg-secondary text-white p-2 flex justify-between items-center border-b-2 border-secondary">
+<span class="font-mono-data text-mono-data">ID: TR-9844</span>
+<span class="font-mono-data text-mono-data bg-black text-white px-1 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">warning</span> POLICY_V</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="font-body-md text-body-md font-bold">Flight Upgrade - LHR to JFK</div>
+<div class="font-mono-data text-mono-data text-zinc-600">SUB: A. WANG (LND_OFFICE)</div>
+<div class="mt-2 bg-surface-container-high p-2 border border-zinc-300">
+<div class="font-mono-label text-mono-label text-zinc-500 mb-1">AI CONFIDENCE</div>
+<div class="flex gap-1">
+<div class="h-4 w-4 bg-secondary"></div>
+<div class="h-4 w-4 bg-zinc-300"></div>
+<div class="h-4 w-4 bg-zinc-300"></div>
+<div class="h-4 w-4 bg-zinc-300"></div>
+<div class="h-4 w-4 bg-zinc-300"></div>
+<span class="font-mono-data text-mono-data ml-2 text-secondary font-bold">18%</span>
+</div>
+<div class="font-mono-data text-mono-data mt-1 text-xs text-secondary">EXCEEDS CLASS LIMIT BY $400</div>
+</div>
+<div class="flex justify-between items-end mt-2 pt-2 border-t border-zinc-200">
+<span class="font-headline-md text-headline-md">$1,200.00</span>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="flex-1 bg-black text-white font-mono-label text-mono-label py-2 hover:bg-secondary transition-colors">REVIEW</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 4: Pending Manager Approval -->
+<div class="flex flex-col w-80 flex-shrink-0 border-r-2 border-black pr-8">
+<div class="flex items-center justify-between mb-6 pb-2 border-b-4 border-black">
+<h2 class="font-headline-md text-headline-md uppercase tracking-tighter">MGR APPROVAL</h2>
+<span class="font-mono-data text-mono-data border-2 border-black px-2 py-1">45</span>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto no-scrollbar pb-8 flex-1">
+<!-- Card -->
+<div class="border-2 border-black bg-surface-container-low flex flex-col opacity-80">
+<div class="border-b-2 border-black p-2 flex justify-between items-center">
+<span class="font-mono-data text-mono-data">ID: TR-9701</span>
+<span class="font-mono-data text-mono-data bg-zinc-300 text-black px-1">WAITING</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="font-body-md text-body-md font-bold text-zinc-700">Annual Retreat Vendor Dep.</div>
+<div class="font-mono-data text-mono-data text-zinc-500">REQ: S. DIRECTOR</div>
+<div class="flex justify-between items-end mt-2 pt-2 border-t border-zinc-300">
+<span class="font-headline-md text-headline-md text-zinc-700">$15,000.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

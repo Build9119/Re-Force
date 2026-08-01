@@ -1,0 +1,29 @@
+from datetime import datetime
+from typing import List, Optional
+from pydantic import BaseModel, Field
+
+class ExpenseClaim(BaseModel):
+    report_id: str = Field(..., description="Unique identifier for the expense report")
+    report_name: str
+    submit_date: datetime
+    employee_name: str
+    approval_status: str = Field(..., description="Status driving the Kanban column placement")
+    currency: str
+    report_total: float
+    receipt_status: str
+    payment_status: str
+    amount_approved: float
+    ai_flags: List[str] = Field(default_factory=list, description="AI-detected issues like 'Duplicate' or 'Policy Breach'")
+
+class ReceiptOCRResponse(BaseModel):
+    merchant: str
+    date: datetime
+    tax_amount: float
+    total_amount: float
+    confidence_score: float
+
+class DailyDigestSummary(BaseModel):
+    date: datetime
+    total_claims_cleared: int
+    sla_breaches: int
+    total_reimbursed: float
